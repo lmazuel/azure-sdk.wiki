@@ -37,6 +37,7 @@ This means that making the type required part of the ObjectSerializer API would 
 ```python
 client: SearchClient = SearchClient(endpoint=endpoint, index_name=index_name, credential=credential)
 results: Iterator[Dict] = client.search(search_text="Microsoft")
+```
 
 ### Get an JSON dict from a SB message
 
