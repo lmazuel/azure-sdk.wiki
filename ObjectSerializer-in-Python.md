@@ -30,7 +30,7 @@ Python is not a strong typed language. For instance with JSON, there is no conce
 
 Side note: In order to do mapping from dict/list to instances, autorest for Python invented its own system of annotations and parsing, that is not public and is not recommended for customers to try to use.
 
-For Avro, without big surprises Python doesn't support generation of code from types of an Avro Schema, and the serializer/deserializer only works with dict/list ([ref](https://avro.apache.org/docs/1.10.0/gettingstartedpython.html)). On serialization, the schema is required (since it has to be part of the payload), but for not for deserialization (since there is no class to use to instantiate anything).
+For Avro, without big surprises Python doesn't support generation of code from types of an Avro Schema, and the serializer/deserializer only works with dict/list ([ref](https://avro.apache.org/docs/1.10.0/gettingstartedpython.html)). On serialization, the schema is required (since it has to be part of the payload), but not for deserialization (since there is no class to use to instantiate anything).
 
 If we were to support Protobuf, there would be code generation and the possibility to deserialize raw bytes to class instances directly. Again, Python customers wants a dict/list, and Protobuf supports that out of the box ([ref](https://stackoverflow.com/q/19734617/4074838)).
 
