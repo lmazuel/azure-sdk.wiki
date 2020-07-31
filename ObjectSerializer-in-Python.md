@@ -74,3 +74,23 @@ with ServiceBusClient.from_connection_string(connstr, serializer=avro_serializer
             msg_as_json: Dict = msg.model
 ```
 
+### Send an Avro dict from a SB message - external serializer solution
+
+```python
+import avro.schema
+from azure.core.serializer import AvroSerializer
+
+avro_serializer = AvroSerializer()
+
+avro_schema = avro.schema.parse(avro_schema_bytes)
+
+with ServiceBusClient.from_connection_string(connstr) as client:
+    with client.get_queue_sender(queue_name) as sender:
+        # Sending a single message
+        avro_bytes = avro_serializer.serialize(
+            {"name": "Ben", "favorite_number": 7, "favorite_color": "red"}
+            avro_schema
+        )
+        sender.send_messages(Message(avro_bytes))
+```
+
