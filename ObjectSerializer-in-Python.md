@@ -35,7 +35,7 @@ For Avro, without big surprises Python doesn't support generation of code from t
 If we were to support Protobuf, there would be code generation and the possibility to deserialize raw bytes to class instances directly. Again, Python customers wants a dict/list, and Protobuf supports that out of the box ([ref](https://stackoverflow.com/q/19734617/4074838)).
 
 This means that in Python, the main target of serialization/deserialization should be to provide the dict if the convertion is not trivial from bytes:
-- It is trivial for JSON (`json.loads`/`json.dumps`)
+- It is trivial for JSON (`json.loads`/`json.dumps`) and I don't recommend providing any helpers
 - It is not trivial in Avro and we shall provide an `AvroSerializer`
 - It is not trivial in Protobug and we shall provide an `ProtobufSerializer` (if needed one day)
 
