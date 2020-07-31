@@ -32,4 +32,45 @@ This means that making the type required part of the ObjectSerializer API would 
 
 ## Sample
 
-WIP
+### Using clients with a default serializer
+
+```python
+client: SearchClient = SearchClient(endpoint=endpoint, index_name=index_name, credential=credential)
+results: Iterator[Dict] = client.search(search_text="Microsoft")
+
+### Get an JSON dict from a SB message
+
+```python
+with ServiceBusClient.from_connection_string(connstr) as client:
+    with client.get_queue_receiver(queue_name) as receiver:
+        for msg in receiver:
+            msg_as_json: Dict = json.loads(str(msg))
+```
+
+### Get an Avro dict from a SB message - external serializer solution
+
+```python
+from azure.core.serializer import AvroSerializer
+
+avro_serializer = AvroSerializer()
+
+with ServiceBusClient.from_connection_string(connstr) as client:
+    with client.get_queue_receiver(queue_name) as receiver:
+        for msg in receiver:
+            msg_as_json: Dict = avro_serializer.deserialize(msg.body)
+```
+
+### Get an Avro dict from a SB message - intern serializer solution
+
+```python
+from azure.core.serializer import AvroSerializer
+
+avro_serializer = AvroSerializer()
+
+with ServiceBusClient.from_connection_string(connstr, serializer=avro_serializer) as client:
+    with client.get_queue_receiver(queue_name) as receiver:
+        for msg in receiver:
+            # We would need in each SDK a new property dedicated to serializer result
+            msg_as_json: Dict = msg.model
+```
+
