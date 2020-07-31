@@ -3,7 +3,13 @@ Python side of https://github.com/Azure/azure-sdk/issues/1578
 
 ## The Basics
 
-We'd like to add an ObjectSerializer to `azure-core` that could support Avro and JSON at least
+While we understand the rational behind the need in [C#/Java](https://github.com/Azure/azure-sdk/issues/1578) to have an ObjectSerializer with JSON and Avro, we believe that in Python:
+- Customers wants direct access to dict first
+- As a consequence, we shall not plug serializers into client directly, but provide them as importable helpers
+- JSON is native in Python and adding a JsonSerializer brings no value but overhead
+- Avro is not obvious, and provide an azure-core helper is fair
+
+More detail in the following section
 
 * Service team responsible for the client library: ADP Python team
 * ApiView: To finish
@@ -28,7 +34,15 @@ For Avro, without big surprises Python doesn't support generation of code from t
 
 If we were to support Protobuf, there would be code generation and the possibility to deserialize raw bytes to class instances directly. Again, Python customers wants a dict/list, and Protobuf supports that out of the box ([ref](https://stackoverflow.com/q/19734617/4074838)).
 
-This means that making the type required part of the ObjectSerializer API would be unexpected for a Python dev (unlike C#), and we couldn't map anyway in most scenarios to an actual instance. It's why in the case of Python, the current proposal is to make `type` an optional parameter.
+This means that in Python, the main target of serialization/deserialization should be to provide the dict if the convertion is not trivial from bytes:
+- It is trivial for JSON (`json.loads`/`json.dumps`)
+- It is not trivial in Avro and we shall provide an `AvroSerializer`
+- It is not trivial in Protobug and we shall provide an `ProtobufSerializer` (if needed one day)
+
+This also means that:
+- Avro serializer input/output type should be dict
+
+Given the need for serializer is specific to Avro, we recommended to NOT plug the serializer into the clients, and let customers import the helper as needed.
 
 ## Sample
 
@@ -61,7 +75,7 @@ with ServiceBusClient.from_connection_string(connstr) as client:
             msg_as_json: Dict = avro_serializer.deserialize(msg.body)
 ```
 
-### Get an Avro dict from a SB message - intern serializer solution
+### Get an Avro dict from a SB message - intern serializer solution (that I don't recommend)
 
 ```python
 from azure.core.serializer import AvroSerializer
