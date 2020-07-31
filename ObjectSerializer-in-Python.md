@@ -7,7 +7,7 @@ While we understand the rational behind the need in [C#/Java](https://github.com
 - Customers wants direct access to dict first
 - As a consequence, we shall not plug serializers into client directly, but provide them as importable helpers
 - JSON is native in Python and adding a JsonSerializer brings no value but overhead
-- Avro is not obvious, and provide an azure-core helper is fair
+- Avro is not obvious, and to provide an azure-core helper is fair
 
 More detail in the following section
 
